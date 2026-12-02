@@ -862,7 +862,7 @@ function NotasHistorialView() {
           />
         </div>
         <div className="hnv-estado-tabs">
-          {(['', 'completa', 'despachada'] as const).map((e) => (
+          {(['', 'despachada'] as const).map((e) => (
             <button
               key={e}
               className={`hnv-tab${filtroEstado === e && !soloConDev ? ' activo' : ''}`}

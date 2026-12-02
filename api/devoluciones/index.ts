@@ -11,6 +11,7 @@ const schema = z.object({
     notaProductoId: z.string().uuid(),
     cantidad:       z.number().int().min(0),
   })).min(1),
+  comentario: z.string().trim().min(1, 'El motivo de la devolución es obligatorio').max(500),
 })
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {

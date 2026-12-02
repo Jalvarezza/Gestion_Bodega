@@ -13807,3 +13807,57 @@ input[type="radio"] {
   .cp-acciones { flex-direction: column-reverse; }
   .cp-guardar { width: 100%; }
 }
+
+/* ══ Celulares (≤ 480 px): misma estructura que en PC, compactada ══ */
+@media (max-width: 480px) {
+  /* Encabezado del detalle de NV: Volver + título en una línea, datos del cliente en lista */
+  .nd-header-top        { flex-wrap: nowrap; align-items: flex-start; }
+  .nd-header .btn-volver { flex-shrink: 0; padding: 6px 10px; font-size: 13px; }
+  .nd-header-titulo     { flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+  .nd-titulo,
+  .nd-header-titulo h2  { font-size: 1.15rem; }
+  .nd-header-titulo .badge { font-size: 11px; padding: 2px 8px; }
+  .nd-header-acciones   { flex-basis: 100%; }
+  .nd-header-top:has(.nd-header-acciones) { flex-wrap: wrap; }
+  .nd-header-acciones .nd-btn-enviar { width: 100%; justify-content: center; }
+  .nd-meta-strip        { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .nd-meta-item         { border-right: none; margin-right: 0; padding: 2px 0; font-size: 13px; min-width: 0; }
+  .nd-meta-valor        { overflow-wrap: anywhere; }
+
+  /* Filas de producto: nombre arriba; cantidades a la izquierda y acción a la derecha */
+  .nd-prod-row,
+  .rv-prod-row          { grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center; gap: 8px 12px; padding: 12px; }
+  .nd-prod-row .nd-prod-info,
+  .rv-prod-row .nd-prod-info { grid-column: 1 / -1; grid-row: 1; }
+  .nd-prod-row .nd-prod-qty,
+  .rv-prod-row .rv-prod-qty { grid-column: 1; grid-row: 2; justify-content: flex-start; }
+  .nd-prod-row .nd-prod-acciones,
+  .rv-prod-row .nd-prod-acciones { grid-column: 2; grid-row: 2; justify-content: flex-end; align-items: center; }
+  .nd-prod-descripcion,
+  .nd-prod-nombre       { font-size: 14px; }
+  .nd-prod-acciones .btn-primario { padding: 8px 14px; font-size: 13px; }
+
+  /* Progreso */
+  .nd-progreso-info     { flex-wrap: wrap; gap: 4px 12px; }
+
+  /* Indicadores: 2 por fila y compactos */
+  .notas-kpi-row        { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: var(--spacing-sm); }
+  .notas-kpi-card       { padding: 10px; gap: 8px; }
+  .notas-kpi-num        { font-size: 1.2rem; }
+  .notas-kpi-label      { font-size: 10.5px; line-height: 1.2; }
+
+  /* Pestañas de estado: mismo ancho, sin cortar el texto en dos líneas */
+  .sal-tabs-estado      { gap: 6px; }
+  .sal-estado-btn       { flex: 1; padding: 8px 10px; font-size: 13px; white-space: nowrap; }
+
+  /* Tarjetas de la lista: datos en una línea y botón a lo ancho */
+  .nota-card-meta       { flex-direction: column; align-items: stretch; gap: 10px; }
+  .nota-card-meta-izq   { gap: 4px 10px; }
+  .nota-card-sep        { display: none; }
+  .nota-expand-item     { white-space: nowrap; }
+  .sal-card-acciones    { width: 100%; }
+  .sal-card-acciones .nota-card-btn { flex: 1; justify-content: center; padding: 10px 14px; font-size: 14px; }
+
+  /* Subtítulo descriptivo más compacto */
+  .notas-subtitulo      { padding: 10px 14px; font-size: 0.9rem; }
+}

@@ -175,8 +175,8 @@ export function NotasPage() {
     if (tabActivo === 'pendientes') {
       lista = lista.filter((n) => n.estado === 'pendiente' || n.estado === 'preparacion')
     } else {
-      lista = lista.filter((n) => n.estado === 'completa')
-      if (!tieneFiltrFecha) {
+      lista = lista.filter((n) => n.estado === 'completa' || n.estado === 'despachada')
+      if (!tieneFiltrFecha && !busqueda.trim()) {
         lista = lista.filter((n) => n.fechaPreparacion?.startsWith(hoy))
       }
     }
@@ -314,7 +314,7 @@ export function NotasPage() {
         </button>
       </div>
 
-      {tabActivo === 'completas' && !tieneFiltrFecha && (
+      {tabActivo === 'completas' && !tieneFiltrFecha && !busqueda.trim() && (
         <div className="sal-hoy-banner">
           Mostrando completadas de hoy
           <button className="sal-hoy-ver-anteriores" onClick={() => setFiltrosAbiertos(true)}>
