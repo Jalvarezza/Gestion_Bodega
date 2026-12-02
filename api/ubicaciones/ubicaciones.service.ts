@@ -39,6 +39,8 @@ export type LoteMapa = {
   productoId:   string
   sku:          string
   nombre:       string
+  codigoBarra:    string | null
+  codigoBarraAlt: string | null
   cantidad:     number
   fechaIngreso: string
 }
@@ -257,7 +259,7 @@ export const ubicacionesService = {
           id, codigo, activo,
           posiciones_rack(
             id, codigo, nivel, posicion, ocupada,
-            lotes_inventario(id, cantidad, fecha_ingreso, producto_id, productos(sku, nombre, alto_cm, largo_cm, ancho_cm))
+            lotes_inventario(id, cantidad, fecha_ingreso, producto_id, productos(sku, nombre, codigo_barra, codigo_barra_alternativo, alto_cm, largo_cm, ancho_cm))
           )
         )
       `)
@@ -266,7 +268,7 @@ export const ubicacionesService = {
 
     if (error) return { ok: false, error: { code: 'DB_ERROR', message: error.message } }
 
-    type RawProd    = { sku: string; nombre: string; alto_cm: number; largo_cm: number; ancho_cm: number }
+    type RawProd    = { sku: string; nombre: string; codigo_barra: string | null; codigo_barra_alternativo: string | null; alto_cm: number; largo_cm: number; ancho_cm: number }
     type RawLote    = { id: string; cantidad: number; fecha_ingreso: string; producto_id: string; productos: RawProd | RawProd[] | null }
     type RawPos     = { id: string; codigo: string; nivel: number; posicion: string; ocupada: boolean; lotes_inventario: RawLote[] }
     type RawRack    = { id: string; codigo: string; activo: boolean; posiciones_rack: RawPos[] }
@@ -299,6 +301,8 @@ export const ubicacionesService = {
                   productoId:   loteRaw.producto_id,
                   sku:          prod.sku,
                   nombre:       prod.nombre,
+                  codigoBarra:    prod.codigo_barra,
+                  codigoBarraAlt: prod.codigo_barra_alternativo,
                   cantidad:     loteRaw.cantidad,
                   fechaIngreso: loteRaw.fecha_ingreso,
                   alto_cm:      prod.alto_cm,

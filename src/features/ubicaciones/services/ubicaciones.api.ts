@@ -17,6 +17,8 @@ export type LoteMapa = {
   productoId:   string
   sku:          string
   nombre:       string
+  codigoBarra:    string | null
+  codigoBarraAlt: string | null
   cantidad:     number
   fechaIngreso: string
   alto_cm:      number
