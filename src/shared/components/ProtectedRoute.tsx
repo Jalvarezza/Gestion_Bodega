@@ -6,6 +6,8 @@ import type { UserRole } from '../types/base'
 const RUTAS_SOLO_ADMIN = ['/usuarios', '/historial']
 // Rutas bloqueadas para el operador
 const RUTAS_ADMIN_SUPERVISOR = ['/salidas']
+// Rutas de gestión del catálogo: solo admin y supervisor
+const RUTAS_GESTION = ['/creacion-productos']
 
 interface Props {
   children:   React.ReactNode
@@ -68,6 +70,7 @@ export function ProtectedRoute({ children, rutaActual }: Props) {
     const bloqueada = (
       RUTAS_SOLO_ADMIN.some((r) => rutaActual.startsWith(r))
       || RUTAS_ADMIN_SUPERVISOR.some((r) => rutaActual.startsWith(r))
+      || RUTAS_GESTION.some((r) => rutaActual.startsWith(r))
     )
     if (bloqueada) return <Navigate to="/productos" replace />
   }
@@ -75,6 +78,7 @@ export function ProtectedRoute({ children, rutaActual }: Props) {
   // Supervisor o validador intenta ruta solo-admin → /home
   if (rol === 'supervisor' || rol === 'validador') {
     const bloqueada = RUTAS_SOLO_ADMIN.some((r) => rutaActual.startsWith(r))
+      || (rol === 'validador' && RUTAS_GESTION.some((r) => rutaActual.startsWith(r)))
     if (bloqueada) return <Navigate to="/home" replace />
   }
 

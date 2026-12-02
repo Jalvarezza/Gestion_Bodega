@@ -36,6 +36,7 @@ export const TIPOS_MOVIMIENTO = [
 export type TipoFiltro = typeof TIPOS_MOVIMIENTO[number]
 
 export const TIPO_LABELS: Record<string, string> = {
+  creacion_producto: 'Creación de producto',
   ingreso:               'Ingreso',
   ingreso_parcial:       'Ingreso parcial',
   salida:                'Salida',

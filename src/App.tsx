@@ -9,6 +9,7 @@ import { Layout }           from './shared/components/Layout'
 import { HomePage }         from './features/home/pages/HomePage'
 import { UbicacionesPage }  from './features/ubicaciones/pages/UbicacionesPage'
 import { ProductosPage }    from './features/productos/pages/ProductosPage'
+import { CreacionProductoPage } from './features/creacion-productos/pages/CreacionProductoPage'
 import { NotasPage }        from './features/notas/pages/NotasPage'
 import { NotaDetallePage }  from './features/notas/pages/NotaDetallePage'
 import { SalidasPage }      from './features/salidas/pages/SalidasPage'
@@ -39,6 +40,7 @@ export default function App() {
       <Route path="/home"        element={<Protected><HomePage /></Protected>} />
       <Route path="/ubicaciones" element={<Protected><UbicacionesPage /></Protected>} />
       <Route path="/productos"   element={<Protected><ProductosPage /></Protected>} />
+      <Route path="/creacion-productos" element={<Protected><CreacionProductoPage /></Protected>} />
       <Route path="/notas"       element={<Protected><NotasPage /></Protected>} />
       <Route path="/notas/:id"   element={<Protected><NotaDetallePage /></Protected>} />
       <Route path="/picking-masivo"     element={<Protected><PickingMasivoPage /></Protected>} />

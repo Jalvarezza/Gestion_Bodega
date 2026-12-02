@@ -35,6 +35,7 @@ const SUBTITULOS = {
   },
   despacho: para(CONTROL, 'Revisa cada producto de cada nota de venta por escaneo, asigna el chofer y despacha.'),
   historial: para(['admin'], 'Registro de todos los movimientos de la bodega: quién hizo cada acción, cuándo y sobre qué producto o nota de venta.'),
+  creacionProductos: para(GESTION, 'Registra un nuevo producto en el catálogo. Completa el SKU, prefijo, dimensiones y datos de clasificación.'),
   usuarios: { admin: 'Crea usuarios, asigna su rol, cambia contraseñas y bloquea o elimina accesos.' },
 } satisfies Record<string, Textos>
 
